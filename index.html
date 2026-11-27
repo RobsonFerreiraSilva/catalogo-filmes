@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Filmes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Barra superior -->
+    <header class="topbar">
+        <div class="logo">
+            <span class="logo-icon">🎬</span>
+            <span>CATÁLOGO</span>
+        </div>
+        <div class="topbar-right">
+            <div class="api-badge" id="api-badge">
+                <span class="dot"></span>
+                <span id="api-status-text">API ONLINE</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Cabeçalho da página -->
+        <section class="hero">
+            <div>
+                <p class="eyebrow">SUA COLEÇÃO PESSOAL</p>
+                <h1>Catálogo de Filmes</h1>
+                <p class="subtitle">Seus filmes, suas avaliações.</p>
+            </div>
+            <div class="counter-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span id="contador-filmes">00 filmes</span>
+            </div>
+        </section>
+
+        <!-- Card do Formulário -->
+        <section class="form-card">
+            <h2>Adicionar novo filme</h2>
+            <form id="form-filmes">
+                <div class="field-group field-titulo">
+                    <label for="titulo-filme">Título do filme</label>
+                    <input type="text" id="titulo-filme" placeholder="Digite o nome do filme" required>
+                </div>
+
+                <div class="field-group field-nota">
+                    <label for="nota-filme">Sua nota</label>
+                    <div class="nota-input-wrapper">
+                        <span class="star-outline">☆</span>
+                        <input type="number" id="nota-filme" placeholder="0,0" step="0.1" min="1.0" max="10" required>
+                        <span class="nota-max">/10</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-add">
+                    <span>+</span> Adicionar filme
+                </button>
+            </form>
+        </section>
+
+        <!-- Status da requisição -->
+        <div id="status" class="status-bar"></div>
+
+        <!-- Cabeçalho da Lista + Ordenação -->
+        <div class="list-header">
+            <h3>Sua lista</h3>
+            <select id="ordenar-filmes" class="sort-select">
+                <option value="recentes">Mais recentes</option>
+                <option value="maior-nota">Maior nota</option>
+                <option value="az">A - Z</option>
+            </select>
+        </div>
+
+        <!-- Lista de Filmes -->
+        <ul id="lista-filmes"></ul>
+    </main>
+
+    <script type="module" src="api.js"></script>
+</body>
+</html>

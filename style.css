@@ -1,0 +1,499 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #0b0b14;
+    background-image:
+        radial-gradient(circle at 18% 25%, rgba(124, 58, 237, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 82% 65%, rgba(59, 130, 246, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 0%, #18172b 0%, #090910 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* Topbar */
+.topbar {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    color: #e2e8f0;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.api-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #cbd5e1;
+}
+
+.api-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+.api-badge.offline .dot {
+    background-color: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+/* Container Principal */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 24px 80px;
+}
+
+/* Hero / Cabeçalho */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #a78bfa;
+    margin-bottom: 8px;
+}
+
+.hero h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #94a3b8;
+}
+
+.counter-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.counter-pill svg {
+    color: #a78bfa;
+}
+
+/* Card de Formulário */
+.form-card {
+    background: linear-gradient(145deg, rgba(30, 29, 52, 0.75), rgba(18, 18, 32, 0.85));
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    border-radius: 18px;
+    padding: 24px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    margin-bottom: 18px;
+}
+
+.form-card h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #c4b5fd;
+    margin-bottom: 16px;
+}
+
+#form-filmes {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-titulo {
+    flex: 1.4;
+}
+
+.field-nota {
+    flex: 1;
+}
+
+.field-group label {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+#titulo-filme,
+.nota-input-wrapper {
+    background: rgba(11, 11, 20, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    height: 46px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#titulo-filme {
+    padding: 0 16px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    width: 100%;
+}
+
+#titulo-filme::placeholder {
+    color: #64748b;
+}
+
+#titulo-filme:focus,
+.nota-input-wrapper:focus-within {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.nota-input-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    gap: 8px;
+}
+
+.star-outline {
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+#nota-filme {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    outline: none;
+    width: 48px;
+}
+
+#nota-filme::placeholder {
+    color: #94a3b8;
+}
+
+.nota-max {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.btn-add {
+    height: 46px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #9333ea 0%, #4f46e5 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+    transition: transform 0.15s, filter 0.2s;
+}
+
+.btn-add:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.btn-add:active {
+    transform: scale(0.98);
+}
+
+/* Barra de Status */
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    min-height: 24px;
+    margin-bottom: 24px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #22c55e;
+}
+
+.status-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    color: #090910;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+/* Cabeçalho da Lista */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.list-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.sort-select {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.sort-select option {
+    background: #141422;
+    color: #ffffff;
+}
+
+/* Cards de Filmes */
+#lista-filmes {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.filme-card {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: rgba(23, 23, 38, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px 22px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.filme-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(167, 139, 250, 0.35);
+    background: rgba(29, 29, 48, 0.85);
+}
+
+.filme-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.filme-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(139, 92, 246, 0.3);
+}
+
+.filme-titulo {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.filme-direita {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.filme-nota {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nota-valor {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.nota-estrela {
+    color: #f59e0b;
+    font-size: 1rem;
+}
+
+.nota-total {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* Botões de Ação (Editar / Excluir) */
+.acoes {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-acao {
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+.btn-acao .icon-box {
+    width: 38px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-acao:active .icon-box {
+    transform: scale(0.94);
+}
+
+/* Editar */
+.btn-editar {
+    color: #94a3b8;
+}
+
+.btn-editar .icon-box {
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    color: #a78bfa;
+}
+
+.btn-editar:hover .icon-box {
+    background: rgba(139, 92, 246, 0.25);
+}
+
+/* Excluir */
+.btn-excluir {
+    color: #f87171;
+}
+
+.btn-excluir .icon-box {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #f87171;
+}
+
+.btn-excluir:hover .icon-box {
+    background: rgba(239, 68, 68, 0.22);
+}
+
+/* Responsivo */
+@media (max-width: 720px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #form-filmes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filme-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filme-direita {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+}
